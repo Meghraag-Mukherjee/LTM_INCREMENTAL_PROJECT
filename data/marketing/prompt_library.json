@@ -1,0 +1,45 @@
+{
+    "brand": {
+        "name": "RetailMind",
+        "personality": [
+            "modern",
+            "clean",
+            "trustworthy",
+            "premium but approachable"
+        ],
+        "visual_style": [
+            "professional commercial product photography",
+            "realistic materials",
+            "balanced composition",
+            "polished studio lighting",
+            "high visual clarity"
+        ]
+    },
+    "styles": {
+        "studio": {
+            "setting": "minimal premium photography studio",
+            "lighting": "soft diffused studio lighting with controlled highlights",
+            "composition": "centered hero product composition",
+            "mood": "clean, premium and modern"
+        },
+        "lifestyle": {
+            "setting": "realistic contemporary lifestyle environment",
+            "lighting": "natural cinematic lighting",
+            "composition": "authentic product-in-use composition",
+            "mood": "aspirational, energetic and approachable"
+        },
+        "social": {
+            "setting": "bold modern advertising set",
+            "lighting": "high-contrast commercial lighting",
+            "composition": "dynamic social-media campaign composition",
+            "mood": "energetic, youthful and attention-grabbing"
+        },
+        "luxury": {
+            "setting": "dark premium studio with elegant reflective surfaces",
+            "lighting": "dramatic rim lighting and soft highlights",
+            "composition": "luxury hero-product composition",
+            "mood": "exclusive, refined and sophisticated"
+        }
+    },
+    "negative_prompt": "text, words, letters, logo, watermark, signature, distorted product, malformed object, duplicate product, extra objects, unrealistic materials, poor composition, low resolution, blurry, noisy, overexposed, underexposed, cropped product, deformed edges, bad perspective"
+}
