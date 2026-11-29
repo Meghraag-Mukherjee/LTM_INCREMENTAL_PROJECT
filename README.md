@@ -990,3 +990,659 @@ RetailMind has evolved from a customer-churn baseline into a multi-module retail
 - Multi-horizon forecasting with Seq2Seq and attention
 
 The project demonstrates how multiple AI techniques can be integrated incrementally while preserving reproducible training, evaluation, persistence, and inference workflows.
+
+---
+
+# Phase 4: Generative AI, Multimodal Intelligence and Retrieval
+
+## Day 11: VAE Image Augmentation
+
+### Objective
+
+Balance under-represented product-image classes with synthetic images and measure whether augmentation improves the vision classifier.
+
+### Workflow
+
+```text
+Fashion product training data
+        ↓
+Class distribution analysis
+        ↓
+Select rare category
+        ↓
+Convolutional VAE
+        ↓
+Synthetic rare-class images
+        ↓
+Augmented training set
+        ↓
+Retrain MobileNetV2
+        ↓
+Compare before vs after
+```
+
+### Main outputs
+
+```text
+models/vae_encoder.keras
+models/vae_decoder.keras
+models/catalog_augmented.keras
+results/class_distribution.csv
+results/augmentation_comparison.csv
+results/per_class_comparison.csv
+results/synthetic_products/
+```
+
+### Key evaluation
+
+- Overall validation accuracy before and after augmentation
+- Rare-class accuracy before and after augmentation
+- Rare-class sample-count change
+- Confusion matrix on the same untouched validation set
+
+---
+
+## Day 12: Classical NLP Sentiment Analysis
+
+### Objective
+
+Add RetailMind's first customer-review text-intelligence module using classical NLP.
+
+### Workflow
+
+```text
+Amazon review
+      ↓
+Text cleaning with NLTK
+      ↓
+TF-IDF
+      ↓
+Logistic Regression
+      ↓
+Positive / Negative sentiment
+```
+
+### Text preprocessing
+
+- Lowercasing
+- URL and HTML removal
+- Noise and punctuation removal
+- Tokenization
+- Stopword removal
+- Lemmatization
+- TF-IDF unigrams and bigrams
+
+### Evaluation
+
+| Metric | Value |
+|---|---:|
+| Accuracy | ACTUAL_VALUE |
+| Precision | ACTUAL_VALUE |
+| Recall | ACTUAL_VALUE |
+| F1-score | ACTUAL_VALUE |
+
+### Saved outputs
+
+```text
+models/review_sentiment.joblib
+results/sentiment_metrics.csv
+results/sentiment_confusion_matrix.csv
+results/informative_terms.csv
+```
+
+The Logistic Regression coefficients are mapped back to the TF-IDF vocabulary to identify informative positive and negative terms.
+
+---
+
+## Day 13: Transformers and BERT
+
+### Objective
+
+Upgrade Day 12 with BERT for sentiment classification and support-ticket routing.
+
+### Sentiment workflow
+
+```text
+Raw review
+    ↓
+BERT tokenizer
+    ↓
+Input IDs + attention mask
+    ↓
+Pretrained BERT
+    ↓
+Fine-tuning
+    ↓
+Positive / Negative sentiment
+```
+
+### Ticket-routing workflow
+
+```text
+Support ticket
+      ↓
+BERT tokenizer
+      ↓
+BERT multiclass classifier
+      ↓
+Account / Billing / Delivery / Product Issue / Returns
+```
+
+### Comparison
+
+| Metric | Day 12 TF-IDF | Day 13 BERT |
+|---|---:|---:|
+| Accuracy | ACTUAL_VALUE | ACTUAL_VALUE |
+| Precision | ACTUAL_VALUE | ACTUAL_VALUE |
+| Recall | ACTUAL_VALUE | ACTUAL_VALUE |
+| F1-score | ACTUAL_VALUE | ACTUAL_VALUE |
+
+### Saved outputs
+
+```text
+models/bert_sentiment/
+models/bert_ticket_router/
+results/bert_sentiment_metrics.csv
+results/bert_sentiment_report.csv
+results/bert_sentiment_confusion_matrix.csv
+results/bert_vs_classical.csv
+results/bert_ticket_metrics.csv
+results/bert_ticket_report.csv
+results/bert_ticket_confusion_matrix.csv
+```
+
+---
+
+## Day 14: LLM Review Summaries and Support Assistant
+
+### Objective
+
+Add generative review summarization and conversational customer support through an LLM API.
+
+### Review summarization
+
+```text
+Many customer reviews
+        ↓
+Prompt template
+        ↓
+LLM
+        ↓
+Overall summary
+Positive themes
+Negative themes
+Product issues
+Customer suggestions
+```
+
+### Support chatbot
+
+```text
+Customer question
+       +
+Product metadata
+       +
+Retail policy text
+       +
+Conversation history
+       ↓
+LLM
+       ↓
+Grounded support response
+```
+
+### Security
+
+- API keys are loaded from environment variables.
+- `.env` is excluded from Git.
+- Keys are never hard-coded.
+- The support prompt explicitly prevents unsupported product or policy claims.
+
+### Main modules
+
+```text
+src/llm_client.py
+src/review_summarizer.py
+src/support_chatbot.py
+src/assistant_module.py
+results/review_summaries.csv
+```
+
+---
+
+## Day 15: Stable Diffusion Marketing Images
+
+### Objective
+
+Generate on-brand marketing imagery from product metadata using a pretrained Stable Diffusion pipeline.
+
+### Prompt inputs
+
+- Product name
+- Category
+- Color
+- Material
+- Key feature
+- Target audience
+- Campaign goal
+- Visual style
+- Setting
+- Lighting
+- Composition
+
+### Controls
+
+- Negative prompts
+- Guidance scale
+- Inference steps
+- Fixed seeds
+- Image dimensions
+- Prompt library
+
+### Workflow
+
+```text
+Product metadata
+      ↓
+Prompt template
+      ↓
+Stable Diffusion
+      ↓
+Marketing image
+      ↓
+Image + generation metadata
+```
+
+### Outputs
+
+```text
+results/marketing_images/
+results/marketing_images/campaign_manifest.csv
+src/diffusion_pipeline.py
+src/prompt_builder.py
+src/marketing_generator.py
+src/creative_module.py
+```
+
+All generated creative assets require human review before publication.
+
+---
+
+## Day 16: Image Variations and Promotional Video
+
+### Objective
+
+Extend the Day 15 creative module with image-to-image product variations and short promo-video generation.
+
+### Image-to-image workflow
+
+```text
+Catalog product image
+        +
+Marketing prompt
+        ↓
+Stable Diffusion img2img
+        ↓
+Strength / guidance sweep
+        ↓
+Product variations
+        ↓
+Human curation
+```
+
+Lower `strength` preserves more of the original product. Higher `strength` allows a stronger creative reinterpretation.
+
+### Promo-video workflow
+
+```text
+Approved campaign image
+        ↓
+Stable Video Diffusion
+        ↓
+Generated frames
+        ↓
+MP4 promotional clip
+```
+
+### Outputs
+
+```text
+results/product_variations/
+results/promo_videos/
+results/campaign_assets/
+src/image_variation_pipeline.py
+src/variation_generator.py
+src/promo_video_generator.py
+src/day16_creative_module.py
+```
+
+---
+
+## Day 17: Voice Support and Multimodal Product Search
+
+### Objective
+
+Enable spoken support replies and semantic product discovery across images and natural-language descriptions.
+
+### Text-to-speech
+
+```text
+Support response
+      ↓
+Hugging Face TTS
+      ↓
+WAV voice reply
+```
+
+Voice outputs are stored under:
+
+```text
+results/voice_replies/
+```
+
+### CLIP catalog search
+
+CLIP embeds product images and catalog text into a shared representation space.
+
+```text
+Text description ──→ CLIP text embedding ──┐
+                                           ├─→ similarity ranking
+Catalog image ─────→ CLIP image embedding ─┘
+```
+
+RetailMind supports:
+
+- Search by natural-language description
+- Search by image
+- Ranking by similarity score
+- Spoken summaries of search results
+
+### Persisted index
+
+```text
+models/clip_catalog_embeddings.pt
+models/clip_catalog_metadata.json
+```
+
+### Main modules
+
+```text
+src/tts_service.py
+src/build_clip_index.py
+src/multimodal_search.py
+src/day17_multimodal_module.py
+```
+
+---
+
+## Day 18: Embeddings and Vector Knowledge Base
+
+### Objective
+
+Create a persistent semantic-search knowledge base over product metadata, policies, and FAQs. This retrieval layer becomes the foundation for later RAG modules.
+
+### Corpus
+
+- Product catalog metadata
+- Product descriptions
+- Store policies
+- Frequently asked questions
+
+### Document processing
+
+Documents are converted into source-aware records and split into overlapping passages.
+
+```text
+Products + Policies + FAQs
+          ↓
+Document collection
+          ↓
+Chunking
+chunk_size = 700
+chunk_overlap = 120
+          ↓
+Sentence embeddings
+          ↓
+FAISS
+```
+
+Each chunk retains metadata such as:
+
+- Chunk ID
+- Source type
+- Source file
+- Title
+- Product or FAQ identifier
+- Category
+
+### Embeddings
+
+Embedding model:
+
+```text
+sentence-transformers/all-MiniLM-L6-v2
+```
+
+Embeddings are normalized before indexing.
+
+### Vector store
+
+FAISS index:
+
+```text
+IndexFlatIP
+```
+
+With normalized embeddings, inner-product ranking is used as cosine-similarity retrieval.
+
+### Semantic search
+
+RetailMind can retrieve top-k passages across:
+
+- All knowledge sources
+- Products only
+- Policies only
+- FAQs only
+
+Example:
+
+```text
+"How can I return a damaged product?"
+        ↓
+Sentence embedding
+        ↓
+FAISS semantic search
+        ↓
+Top-k relevant passages + metadata
+```
+
+### Persisted knowledge base
+
+```text
+models/knowledge_base/retailmind.faiss
+models/knowledge_base/documents.json
+models/knowledge_base/config.json
+results/semantic_search_tests.json
+```
+
+### Main modules
+
+```text
+src/knowledge_documents.py
+src/build_knowledge_base.py
+src/semantic_search.py
+src/knowledge_base_module.py
+```
+
+### Future RAG interface
+
+The retrieval module exposes:
+
+```text
+retrieve()
+retrieve_context()
+```
+
+These methods allow later RAG modules to combine a customer question with retrieved RetailMind evidence before calling an LLM.
+
+---
+
+# RetailMind Evolution Through Day 18
+
+```text
+Day 1   Logistic Regression baseline
+Day 2   Decision Tree / Random Forest / SVM comparison
+Day 3   GridSearchCV + cross-validation
+Day 4   Feature engineering + PCA + ensembles
+Day 5   ANN churn classifier
+Day 6   CNN product classifier
+Day 7   MobileNetV2 transfer learning
+Day 8   Grad-CAM explainability
+Day 9   LSTM next-day demand forecasting
+Day 10  Seq2Seq + Attention multi-horizon forecasting
+Day 11  VAE synthetic image augmentation
+Day 12  NLTK + TF-IDF + Logistic Regression sentiment
+Day 13  BERT sentiment + support-ticket routing
+Day 14  LLM review summaries + support chatbot
+Day 15  Stable Diffusion text-to-image marketing creative
+Day 16  Img2Img variations + promotional video
+Day 17  TTS + CLIP multimodal product search
+Day 18  Sentence embeddings + FAISS knowledge base
+```
+
+# Current RetailMind Capabilities Through Day 18
+
+## Customer Intelligence
+
+- Churn prediction with classical ML
+- ANN churn prediction
+- Review sentiment classification
+- BERT sentiment classification
+- BERT support-ticket routing
+- LLM support responses
+- Voice support responses
+
+## Catalog and Vision Intelligence
+
+- CNN product classification
+- MobileNetV2 transfer learning
+- Grad-CAM explanations
+- VAE synthetic-data augmentation
+- CLIP text-to-image search
+- CLIP image-to-image search
+
+## Demand Intelligence
+
+- Next-day LSTM forecasting
+- Seven-day Seq2Seq forecasting
+- Attention-based forecasting analysis
+
+## Creative Intelligence
+
+- Review theme summarization
+- Stable Diffusion marketing images
+- Image-to-image product variations
+- Promotional video generation
+
+## Knowledge and Retrieval
+
+- Product metadata corpus
+- Policy corpus
+- FAQ corpus
+- Chunked semantic knowledge base
+- Sentence-Transformer embeddings
+- Persistent FAISS vector index
+- Top-k semantic retrieval
+- Retrieval context ready for RAG
+
+# Running Days 11-18
+
+## Day 11
+
+```bash
+python -m src.prepare_vision_split
+python -m src.analyze_class_balance
+python -m src.train_product_vae
+python -m src.generate_synthetic_products
+python -m src.retrain_augmented_classifier
+```
+
+## Day 12
+
+```bash
+python -m src.train_sentiment
+python -m src.predict_sentiment
+```
+
+## Day 13
+
+```bash
+python -m src.train_bert_sentiment
+python -m src.predict_bert_sentiment
+python -m src.train_ticket_router
+python -m src.predict_ticket
+```
+
+## Day 14
+
+```bash
+python -m src.review_summarizer
+python -m src.support_chatbot
+python -m src.assistant_module
+```
+
+## Day 15
+
+```bash
+python -m src.creative_module
+python -m src.generate_campaign --style studio --goal "product awareness" --seed 42 --count 1
+```
+
+## Day 16
+
+```bash
+python -m src.generate_day16_campaign RM001 --style studio
+python -m src.generate_day16_campaign RM001 --style luxury --video
+```
+
+## Day 17
+
+```bash
+python -m src.build_clip_index
+python -m src.multimodal_search --text "lightweight blue running shoes" --top-k 3
+python -m src.tts_service
+python -m src.day17_multimodal_module
+```
+
+## Day 18
+
+```bash
+python -m src.knowledge_documents
+python -m src.build_knowledge_base
+python -m src.knowledge_base_module
+python -m src.semantic_search "How can I return a damaged product?" --top-k 3
+```
+
+# Additional Technologies Added Through Day 18
+
+- NLTK
+- TF-IDF
+- Hugging Face Transformers
+- BERT
+- LLM APIs
+- Hugging Face Diffusers
+- Stable Diffusion
+- Stable Video Diffusion
+- Hugging Face TTS
+- CLIP
+- Sentence Transformers
+- LangChain text splitters
+- FAISS
+- Semantic search
+- Vector databases
+
+# Updated Conclusion
+
+RetailMind has evolved through Day 18 into a multi-module retail AI platform spanning customer intelligence, computer vision, forecasting, generative AI, multimodal interaction, and semantic retrieval.
+
+The Day 18 vector knowledge base provides the retrieval foundation for the next phase: Retrieval-Augmented Generation (RAG), where relevant RetailMind product, policy, and FAQ passages can be retrieved and supplied to an LLM to produce grounded answers.
